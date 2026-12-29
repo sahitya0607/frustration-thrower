@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import type { EnvironmentMeta } from '@/types/game';
 import { soundManager } from '@/lib/audio/soundManager';
 import { getProceduralTexture } from '@/lib/three/proceduralTextures';
+import { assetPath } from '@/lib/assetPath';
 
 interface BreakablePropProps {
   id: string;
@@ -116,10 +117,10 @@ export function ArenaWorld({ env, onPropImpact }: ArenaWorldProps) {
   const wallHeight = 8;
 
   const [asphaltDiff, asphaltNor, concreteDiff, concreteNor] = useTexture([
-    '/assets/textures/asphalt_diff.jpg',
-    '/assets/textures/asphalt_nor.jpg',
-    '/assets/textures/concrete_diff.jpg',
-    '/assets/textures/concrete_nor.jpg',
+    assetPath('/assets/textures/asphalt_diff.jpg'),
+    assetPath('/assets/textures/asphalt_nor.jpg'),
+    assetPath('/assets/textures/concrete_diff.jpg'),
+    assetPath('/assets/textures/concrete_nor.jpg'),
   ]);
 
   useMemo(() => {

@@ -7,6 +7,7 @@ import {
   type CharacterAnimState,
 } from '@/components/three/ProceduralCharacter';
 import { GltfCharacter } from '@/components/three/GltfCharacter';
+import { assetPath } from '@/lib/assetPath';
 
 interface CharacterModelProps {
   config: CharacterConfig;
@@ -26,7 +27,7 @@ export function CharacterModel(props: CharacterModelProps) {
 
   return (
     <Suspense fallback={<ProceduralCharacter {...props} />}>
-      <GltfCharacter url={ref} {...props} />
+      <GltfCharacter url={assetPath(ref)} {...props} />
     </Suspense>
   );
 }

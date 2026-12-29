@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { CharacterConfig } from '@/types/game';
 import type { CharacterAnimState } from '@/components/three/ProceduralCharacter';
+import { assetPath } from '@/lib/assetPath';
 
 interface GltfCharacterProps {
   url: string;
@@ -104,5 +105,5 @@ export function GltfCharacter({
   );
 }
 
-useGLTF.preload('/assets/models/soldier.glb');
-useGLTF.preload('/assets/models/xbot.glb');
+useGLTF.preload(assetPath('/assets/models/soldier.glb'));
+useGLTF.preload(assetPath('/assets/models/xbot.glb'));

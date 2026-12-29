@@ -22,6 +22,7 @@ import type { CharacterAnimState } from '@/components/three/ProceduralCharacter'
 import { ArenaWorld } from '@/components/game/ArenaWorld';
 import { useInputStore } from '@/stores/useInputStore';
 import { soundManager } from '@/lib/audio/soundManager';
+import { assetPath } from '@/lib/assetPath';
 
 interface Projectile {
   id: string;
@@ -585,7 +586,7 @@ export function GameScene(props: GameSceneProps) {
 
       {/* Real 1K Sunset HDRI Skybox & PBR Reflections */}
       <Environment
-        files="/assets/sky/sunset.hdr"
+        files={assetPath('/assets/sky/sunset.hdr')}
         background={
           env.id === 'open-world' ||
           env.id === 'rooftop' ||

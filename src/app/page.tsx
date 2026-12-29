@@ -60,6 +60,7 @@ const FEATURES = [
 
 export default function LandingPage() {
   const playerCharacter = useGameStore((s) => s.playerCharacter);
+  const sessionCount = useGameStore((s) => s.sessionHistory.length);
   const [previewAnim, setPreviewAnim] = useState<CharacterAnimState>('idle');
 
   const displayCharacter = playerCharacter ?? DEFAULT_PLAYER_CONFIG;
@@ -146,13 +147,22 @@ export default function LandingPage() {
                 <div className="text-zinc-500">3D Environments</div>
               </div>
               <div>
-                <div className="text-lg font-bold text-white">Rapier</div>
-                <div className="text-zinc-500">Rigid-Body Physics</div>
+                <div className="text-lg font-bold text-white">{sessionCount}</div>
+                <div className="text-zinc-500">Saved Sessions</div>
               </div>
               <div>
                 <div className="text-lg font-bold text-white">1P / 3P</div>
                 <div className="text-zinc-500">Dual Camera Modes</div>
               </div>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-zinc-500">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400/40" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              {playerCharacter
+                ? `Local profile ready · ${playerCharacter.name}`
+                : 'Ready to play · Your profile stays on this device'}
             </div>
           </div>
 
@@ -196,8 +206,8 @@ export default function LandingPage() {
             Built Like a Desktop Action Launcher
           </h2>
           <p className="mt-2 text-sm text-zinc-400">
-            Every route, studio, and arena runs live in your browser with zero
-            static mockups.
+            Build a player profile, shape a fictional rival, and explore the
+            arenas. Your profile and session history stay in this browser.
           </p>
         </div>
 
