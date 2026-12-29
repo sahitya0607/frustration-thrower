@@ -1,4 +1,4 @@
 :HL["/frustration-thrower/_next/static/chunks/0hvx03mi8jf9g.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"8RzZ_jMY2fO9o9aSd0GUF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"8LZJvffEFDe4dXLV2Y3R_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

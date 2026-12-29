@@ -102,6 +102,7 @@ function PlayableEntities({
   const targetPitchRef = useRef(0.18);
   const smoothYawRef = useRef(0);
   const smoothPitchRef = useRef(0.18);
+  const firstPersonYawUpdateRef = useRef(0);
   const smoothLookAtRef = useRef(new THREE.Vector3(0, 1.5, 0));
   const playerYawRef = useRef(0);
   const rivalYawRef = useRef(0);
@@ -112,6 +113,7 @@ function PlayableEntities({
   const [playerAnim, setPlayerAnim] = useState<CharacterAnimState>('idle');
   const [rivalAnim, setRivalAnim] = useState<CharacterAnimState>('idle');
   const [playerVisualYaw, setPlayerVisualYaw] = useState(0);
+  const [firstPersonVisualYaw, setFirstPersonVisualYaw] = useState(0);
   const [rivalVisualYaw, setRivalVisualYaw] = useState(0);
   const [projectiles, setProjectiles] = useState<Projectile[]>([]);
   const [bursts, setBursts] = useState<ImpactBurst[]>([]);
@@ -165,6 +167,8 @@ function PlayableEntities({
     };
   }, [gl, isPaused, settings.mouseSensitivity]);
 
+  // R3F's frame loop is the intended place to update the mutable Three.js camera.
+  // eslint-disable-next-line react-hooks/immutability
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     const pBody = playerBodyRef.current;
@@ -206,12 +210,23 @@ function PlayableEntities({
       camLerp
     );
 
+    if (cameraMode === 'first-person') {
+      firstPersonYawUpdateRef.current += dt;
+      if (firstPersonYawUpdateRef.current >= 1 / 20) {
+        firstPersonYawUpdateRef.current = 0;
+        setFirstPersonVisualYaw(smoothYawRef.current + Math.PI);
+      }
+    } else {
+      firstPersonYawUpdateRef.current = 0;
+    }
+
     // Smooth sprint FOV kick
     if (camera instanceof THREE.PerspectiveCamera) {
       const targetFov = input.run && (input.moveX !== 0 || input.moveZ !== 0)
         ? settings.fov + 5.5
         : settings.fov;
       if (Math.abs(camera.fov - targetFov) > 0.05) {
+        // eslint-disable-next-line react-hooks/immutability
         camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, 1 - Math.exp(-10 * dt));
         camera.updateProjectionMatrix();
       }
@@ -434,7 +449,7 @@ function PlayableEntities({
           hideHead={cameraMode === 'first-person'}
           rotationY={
             cameraMode === 'first-person'
-              ? smoothYawRef.current + Math.PI
+              ? firstPersonVisualYaw
               : playerVisualYaw
           }
         />

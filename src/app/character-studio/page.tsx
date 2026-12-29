@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { CharacterPreviewCanvas } from '@/components/three/CharacterPreviewCanvas';
 import { CharacterCustomizer } from '@/components/character/CharacterCustomizer';
@@ -9,17 +9,14 @@ import type { CharacterConfig } from '@/types/game';
 import { useGameStore } from '@/stores/useGameStore';
 
 export default function CharacterStudioPage() {
-  const { playerCharacter, setPlayerCharacter } = useGameStore();
-  const [draft, setDraft] = useState<CharacterConfig>(
-    playerCharacter ?? DEFAULT_PLAYER_CONFIG
-  );
+  const initialized = useGameStore((state) => state.initialized);
+  const playerCharacter = useGameStore((state) => state.playerCharacter);
+  const setPlayerCharacter = useGameStore((state) => state.setPlayerCharacter);
+  const [draftOverride, setDraftOverride] = useState<CharacterConfig | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (playerCharacter) {
-      setDraft(playerCharacter);
-    }
-  }, [playerCharacter]);
+  const draft =
+    draftOverride ??
+    (initialized ? playerCharacter ?? DEFAULT_PLAYER_CONFIG : DEFAULT_PLAYER_CONFIG);
 
   const handleSave = async () => {
     const cleaned = {
@@ -58,7 +55,7 @@ export default function CharacterStudioPage() {
             <CharacterCustomizer
               mode="player"
               value={draft}
-              onChange={setDraft}
+              onChange={setDraftOverride}
               onSave={handleSave}
               saveLabel="Save Player Character"
               savedNotice={savedNotice}

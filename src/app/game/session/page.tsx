@@ -38,16 +38,18 @@ export default function ActiveGameSessionPage() {
   } = useGameStore();
 
   const [elapsedSec, setElapsedSec] = useState(0);
+  const activeSessionId = activeSession?.id;
+  const activeEnvironmentId = activeSession?.environmentId;
 
   // Start ambient sound for the active environment
   useEffect(() => {
-    if (!activeSession) return;
-    const env = ENVIRONMENTS[activeSession.environmentId];
+    if (!activeSessionId || !activeEnvironmentId) return;
+    const env = ENVIRONMENTS[activeEnvironmentId];
     soundManager.startAmbient(env.soundProfile);
     return () => {
       soundManager.stopAmbient();
     };
-  }, [activeSession?.id, activeSession?.environmentId]);
+  }, [activeSessionId, activeEnvironmentId]);
 
   // Live session timer
   useEffect(() => {

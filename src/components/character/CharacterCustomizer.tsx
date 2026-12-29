@@ -92,6 +92,14 @@ const ACCESSORIES: { id: AccessoryType; label: string }[] = [
   { id: 'cape', label: 'Tactical Cape' },
 ];
 
+function withCharacterUpdate<K extends keyof CharacterConfig>(
+  current: CharacterConfig,
+  key: K,
+  value: CharacterConfig[K]
+): CharacterConfig {
+  return { ...current, [key]: value, updatedAt: Date.now() };
+}
+
 export function CharacterCustomizer({
   mode,
   value,
@@ -108,7 +116,7 @@ export function CharacterCustomizer({
     key: K,
     val: CharacterConfig[K]
   ) => {
-    onChange({ ...value, [key]: val, updatedAt: Date.now() });
+    onChange(withCharacterUpdate(value, key, val));
   };
 
   const toggleAccessory = (acc: AccessoryType) => {

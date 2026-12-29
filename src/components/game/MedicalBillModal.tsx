@@ -19,7 +19,7 @@ export function MedicalBillModal({
   onGoDashboard,
   onGoHistory,
 }: MedicalBillModalProps) {
-  const endTime = session.endTime ?? Date.now();
+  const endTime = session.endTime ?? session.startTime;
   const durationSec = Math.max(
     1,
     Math.round((endTime - session.startTime) / 1000)

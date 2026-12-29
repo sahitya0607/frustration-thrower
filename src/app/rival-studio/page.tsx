@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppShell } from '@/components/layout/AppShell';
 import { CharacterPreviewCanvas } from '@/components/three/CharacterPreviewCanvas';
@@ -14,21 +14,19 @@ import { useGameStore } from '@/stores/useGameStore';
 
 export default function RivalStudioPage() {
   const router = useRouter();
-  const { tempRival, setTempRival } = useGameStore();
-  const [draft, setDraft] = useState<CharacterConfig>(
-    tempRival ?? { ...DEFAULT_PLAYER_CONFIG, id: 'rival-initial', name: 'Vexor Vance' }
-  );
-
-  useEffect(() => {
-    if (tempRival) {
-      setDraft(tempRival);
-    } else {
-      setDraft(createRandomFictionalRival());
-    }
-  }, [tempRival]);
+  const initialized = useGameStore((state) => state.initialized);
+  const tempRival = useGameStore((state) => state.tempRival);
+  const setTempRival = useGameStore((state) => state.setTempRival);
+  const [draftOverride, setDraftOverride] = useState<CharacterConfig | null>(null);
+  const [defaultRival] = useState<CharacterConfig>(() => ({
+    ...DEFAULT_PLAYER_CONFIG,
+    id: 'rival-initial',
+    name: 'Vexor Vance',
+  }));
+  const draft = draftOverride ?? (initialized ? tempRival ?? defaultRival : defaultRival);
 
   const handleRandomize = () => {
-    setDraft(createRandomFictionalRival());
+    setDraftOverride(createRandomFictionalRival());
   };
 
   const handleSaveAndContinue = () => {
@@ -68,7 +66,7 @@ export default function RivalStudioPage() {
             <CharacterCustomizer
               mode="rival"
               value={draft}
-              onChange={setDraft}
+              onChange={setDraftOverride}
               onRandomize={handleRandomize}
               onSave={handleSaveAndContinue}
               saveLabel="Save Rival & Continue"
