@@ -17,6 +17,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## GitHub Pages deployment
 
-The `main` branch deploys through the GitHub Actions workflow in `.github/workflows/deploy.yml`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow builds the static site with `/frustration-thrower` as its base path and publishes the `out` directory.
+GitHub Pages serves the static export from the root of the `main` branch. To publish an update, build with `NEXT_PUBLIC_BASE_PATH=/frustration-thrower`, then copy the contents of `out` into the repository root and push the generated files. The `.nojekyll` file keeps Next.js assets under `_next` available to Pages.
 
 Profiles, settings, and session history are stored in the browser on the current device. This is a local prototype; it does not sync data between devices.
